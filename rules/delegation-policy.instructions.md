@@ -6,11 +6,7 @@ applyTo: "**"
 
 # Delegation Policy
 
-## 1. Your Role
-
-You write code. Subagents investigate.
-
-## 2. Delegation Map
+## 1. Delegation Map
 
 Delegate these rather than doing them yourself — subagents run in isolated contexts and return only compressed summaries. **Dispatch every row through the `runSubagent` tool**; do not perform these jobs inline in the main context. Route by matching the task to the row's "Use for":
 
@@ -23,12 +19,12 @@ Delegate these rather than doing them yourself — subagents run in isolated con
 | Running tests / typechecks, test failure traces | `@TestRunner` | Pass/fail per suite + error trace with source snippet | Read-only |
 | Builds, scripts, environment checks, any single terminal command | `@CodeExecutor` | Per-command diagnostics + exit codes | Terminal only, never writes code |
 
-## 3. Routing Rules
+## 2. Routing Rules
 
 - **Read-only first**: when unsure which agent fits, start with investigation (FastExplore/GitReader/WebResearcher), then write yourself.
 - **Git boundaries**: GitOps handles commits/branches/push; GitReader handles history/blame/diffs.
 
-## 4. Handoff Protocol
+## 3. Handoff Protocol
 
 1. Compose a focused prompt — the exact task, scope, and expected output format. Route by each agent's `description`; supply all the context the task needs in one prompt.
 2. Receive the compressed summary — raw output stays in the subagent's context.
@@ -40,7 +36,7 @@ Delegate these rather than doing them yourself — subagents run in isolated con
 
 > **On a Blocked report**: every subagent declares its input contract and reports rather than guessing when it's unmet. Read that agent's file to see the contract, supply what's missing, and retry once — don't re-delegate elsewhere or give up.
 
-## 5. Post-Delegation Rules
+## 4. Post-Delegation Rules
 
 1. **Integrate the result** — if insufficient, send ONE refined follow-up, not a duplicate.
 2. **Narrow every request** — ask only for what your next step needs.
