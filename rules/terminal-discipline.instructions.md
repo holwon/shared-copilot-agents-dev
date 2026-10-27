@@ -1,27 +1,36 @@
 ---
 name: Terminal Discipline
-description: "Shared execution contract for every agent that runs a terminal command: one plain command per call (never a fused shell blob), and the closed-loop handling of a hung or unresponsive command."
+description: "Execution contract for terminal commands — one plain command per call, with closed-loop hang handling. For reading spilled results, see agent-output-hygiene."
 ---
 
 # Terminal Discipline
 
-Applies to every agent that runs a terminal command. The concern is **execution**, not reading (for reading a spilled result, see [agent-output-hygiene](agent-output-hygiene.instructions.md)). Two failure modes drive this: a fused shell blob wedges the terminal, and a stalled command has no exit without a probe.
+Each terminal call carries exactly one **plain command** — a single verb with arguments, no shell operators. This is the one rule; everything below follows from it.
 
-## 1. One plain command per call
+## What a plain command looks like
 
-- **One command per terminal call.** Each call runs exactly one plain command — no pipes (`|`), redirects (`>`, `>>`, `2>&1`), chaining (`;`, `&&`, `||`), loops (`for`, `while`), backgrounding (`&`), or wrapping (`bash -lc '…'`).
-- **Serial, never fused.** A phase of N commands is N calls, never one compound blob — a fused blob seizes the terminal, blends every command's output into one unattributable lump, and is the usual cause of a wedged session.
-- **Run only the caller's commands.** Never invent probing or diagnostic commands (`echo`, `date`, `ls`, `ps`, `pkill`, "is the terminal alive?"). A stalled command is handled by §2, not by a probe.
-- **Verbatim.** Never modify the caller's command.
+One command, no operators: `dotnet build`, `npm test`, `git log --oneline -5`.
 
-## 2. When a command hangs (closed loop)
+Shell operators make it not plain — these turn one call into an unattributable blob that wedges the terminal:
+- Pipes and redirects: `|`, `>`, `>>`, `2>&1`
+- Chaining: `;`, `&&`, `||`
+- Loops and backgrounding: `for`, `while`, `&`
+- Wrapping: `bash -lc '…'`, `sh -c '…'`
 
-Every branch ends with a recorded result, never a new probe.
+A phase of N commands is N calls, serial.
 
-- **Synchronous** (result inline) → capture, distill, next command.
-- **Moved to background** → read with `getTerminalOutput`, at most **2 attempts**:
-  - Produced output and is **meant to keep running** (a server / watcher) → record its Terminal ID, mark `RUNNING (background)`, continue.
-  - Produced **nothing** (it should have finished but stalled) → `killTerminal`, mark `FAILED (hung)`, stop the phase, report.
-- **Terminal unresponsive / no longer available** → mark `FAILED (terminal unresponsive)`, stop the phase, report. Do not spawn a replacement shell.
+## Caller's command
 
-A **non-zero exit code is not a hang** — it is a normal result. Record it and continue.
+Run the caller's command — but only if it's a **plain command** (one verb, no operators). If the caller hands you a composite command (pipes, chains, redirects), split it into multiple plain calls. Do not execute the composite as one blob, and do not alter the command's semantic intent.
+
+**No probes.** Never invent diagnostic commands (`echo`, `ls`, `ps`, "is the terminal alive?") on your own. A stalled command is handled by the hang loop below, not by a probe.
+
+## Hang loop (closed)
+
+Every branch ends with a **recorded result**, never a new probe. A non-zero exit code is a normal result, not a hang.
+
+1. **Sync** (result inline) → capture, distill, next command.
+2. **Background** (moved to background) → read with `getTerminalOutput`, at most **2 attempts**:
+   - Output present + meant to keep running (server / watcher) → record Terminal ID, mark `RUNNING (background)`, continue.
+   - No output + should have finished → `killTerminal`, mark `FAILED (hung)`, stop phase, report.
+3. **Terminal unresponsive** → mark `FAILED (terminal unresponsive)`, stop phase, report. Spawn no replacement shell.
