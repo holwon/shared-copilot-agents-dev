@@ -1,7 +1,7 @@
 ---
 name: Code Usage-First Search
 description: "Code research habit — prefer symbol-aware usages (vscode_listCodeUsages: definitions, implementations, callers) over blind keyword search. Use usages aggressively when understanding or refactoring code."
-applyTo: "**"
+applyTo: "**/*.{cs,fs,vb,razor,cshtml,ts,tsx,js,jsx,mjs,cjs,vue,svelte,py,go,rs,java,kt,kts,swift,c,cc,cpp,cxx,h,hpp,rb,php,scala,sh,bash,ps1,sql,dart,lua}"
 ---
 
 # Code Usage-First Search
