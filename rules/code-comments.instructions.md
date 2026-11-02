@@ -1,7 +1,7 @@
 ---
 name: Code Comments
 description: "Comment discipline — keep comments to a strict minimum. Use when writing, reviewing, or adding comments to any code."
-applyTo: "**"
+applyTo: "**/*.{cs,fs,vb,razor,cshtml,ts,tsx,js,jsx,mjs,cjs,vue,svelte,py,go,rs,java,kt,kts,swift,c,cc,cpp,cxx,h,hpp,rb,php,scala,sh,bash,zsh,ps1,sql,dart,lua,html,css,scss,less,yml,yaml,toml,ini,cfg,conf,jsonc,json5,xml,csproj,props,targets}"
 ---
 
 # Code Comments
