@@ -1,0 +1,6 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "shared-copilot-agents-dev",
+	"version": "1.0.0",
+	"description": "Reusable subagent pool: exploration, research, execution, testing, and git agents with delegation policy."
+}
