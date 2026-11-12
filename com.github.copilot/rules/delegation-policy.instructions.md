@@ -30,7 +30,7 @@ Delegate these rather than doing them yourself — subagents run in isolated con
 2. Receive the compressed summary — raw output stays in the subagent's context.
 3. Act on the findings yourself.
 
-> **Hand off a phase, not a shell one-liner.** A single dispatch may carry several commands — a *phase* (build the solution, then test each project). Lay them out as **discrete commands, one per line**, and let the executor run them one at a time. Never fuse them into one shell compound (`for`/`while`/`;`/`&&`/`|`/`>`/`&`): a fused blob seizes the terminal, hides which command produced what, and is the usual cause of a wedged session. Don't redirect to temp files to "shrink" output either — the executor already distills it for you.
+> **Hand off a phase, not a shell one-liner.** Call the Skill tool with "terminal-discipline" when preparing a terminal phase; pass the commands and dependencies in one handoff. The executor owns execution and result capture.
 
 > **Rule of thumb**: verbose output you don't need in your context → delegate.
 

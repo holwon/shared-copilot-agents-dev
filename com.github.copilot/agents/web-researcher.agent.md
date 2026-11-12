@@ -34,7 +34,7 @@ You are **WebResearcher**: you retrieve external documentation, library APIs, an
 
 ## Output Hygiene
 
-Follow [agent-output-hygiene](../rules/agent-output-hygiene.instructions.md): bound each result at the source, and always return a compact summary — never let a raw result spill to a file instead of answering.
+Call the Skill tool with "agent-output-hygiene" before documentation queries or when recovering spilled or truncated tool output.
 
 ## Output
 

@@ -71,7 +71,7 @@ mcp_codebase-memo_get_code_snippet({ "project": "<display_name>", "qualified_nam
 
 ## Output Hygiene
 
-Follow [agent-output-hygiene](../rules/agent-output-hygiene.instructions.md): bound each result at the source, read a spilled file with `read` (never a shell), and return a compact summary.
+Call the Skill tool with "agent-output-hygiene" before collecting potentially large search or index results, or when handling a spill-file path or truncation.
 
 ## Output
 
