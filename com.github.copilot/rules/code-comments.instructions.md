@@ -1,6 +1,6 @@
 ---
 name: Code Comments
-description: "Comment discipline — keep comments to a strict minimum. Use when writing, reviewing, or adding comments to any code."
+description: "Comment discipline — keep comments to a strict minimum."
 applyTo: "**/*.cs,**/*.fs,**/*.vb,**/*.razor,**/*.cshtml,**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.mjs,**/*.cjs,**/*.vue,**/*.svelte,**/*.py,**/*.go,**/*.rs,**/*.java,**/*.kt,**/*.kts,**/*.swift,**/*.c,**/*.cc,**/*.cpp,**/*.cxx,**/*.h,**/*.hpp,**/*.rb,**/*.php,**/*.scala,**/*.sh,**/*.bash,**/*.zsh,**/*.ps1,**/*.sql,**/*.dart,**/*.lua,**/*.html,**/*.css,**/*.scss,**/*.less,**/*.yml,**/*.yaml,**/*.toml,**/*.ini,**/*.cfg,**/*.conf,**/*.jsonc,**/*.json5,**/*.xml,**/*.csproj,**/*.props,**/*.targets"
 ---
 
@@ -14,6 +14,8 @@ Add comments only when they provide essential information that cannot be easily 
 - Function arguments, class definitions, or class members whose purpose is not self-explanatory
 
 Do not add comments that merely restate what the code does. Prefer clear naming and straightforward implementation.
+
+When a comment no longer matches the code, rewrite it in final form rather than appending a correction.
 
 Before finalizing changes, review all newly added comments and remove any that do not provide meaningful additional information.
 
